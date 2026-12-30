@@ -1,5 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="1180px" height="630px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="1180px" height="630px" viewBox="0 0 1180 630" font-size="16px">
+<defs>
+<clipPath id="card-clip">
+<rect width="1180" height="630" rx="14"/>
+</clipPath>
+</defs>
 <style>
 @font-face {
 src: local('Consolas'), local('Consolas Bold');
@@ -10,82 +15,86 @@ size-adjust: 109%;
 }
 .key {fill: #953800;}
 .value {fill: #0a3069;}
+.header {fill: #1f2328; font-weight: bold;}
+.prompt {fill: #0969da; font-weight: bold;}
 .addColor {fill: #1a7f37;}
 .delColor {fill: #cf222e;}
-.cc {fill: #c2cfde;}
+.cc {fill: #95a3b3;}
+.ascii {fill: #24292f;}
 text, tspan {white-space: pre;}
 </style>
-<rect width="1180px" height="630px" fill="#f6f8fa" rx="15"/>
-<text x="15" y="30" fill="#24292f" class="ascii">
-<tspan x="15" y="30">                                                 </tspan>
-<tspan x="15" y="46">                                                 </tspan>
-<tspan x="15" y="62">                                                 </tspan>
-<tspan x="15" y="78">                                                 </tspan>
-<tspan x="15" y="94">                                                 </tspan>
-<tspan x="15" y="110">                       ░░░░░                     </tspan>
-<tspan x="15" y="126">                     ░░░▒░  ░░░▒░                </tspan>
-<tspan x="15" y="142">                 ░░░░░ ░░   ░░ ▒░░▒░             </tspan>
-<tspan x="15" y="158">                ░░░░░░▒▒ ░░░░░░░░░░░▒░           </tspan>
-<tspan x="15" y="174">                  ░░░░▓░▒█░░░   ░░▒▓░▒░          </tspan>
-<tspan x="15" y="190">              ░    ░ ░▓█▒▒█▓▒▒▒░░░░████░         </tspan>
-<tspan x="15" y="206">             ░  ░  ░░░▒▒▒▓▓██████▒▓▓█▓▓░         </tspan>
-<tspan x="15" y="222">               ░  ░░░▒▒▒█████████▓█▒█▒▒░         </tspan>
-<tspan x="15" y="238">             ░▓▒ ░▓▓▒░░▒░░▓█▓▒▒██▒▒▒█▒▓          </tspan>
-<tspan x="15" y="254">             ░▓ ▓▓▓███▓░▒▓█▒░▓▒░▒▒░▒▓▒░          </tspan>
-<tspan x="15" y="270">             ░░█▒▓██████████▒▒▒▓▓█▓▒░▒           </tspan>
-<tspan x="15" y="286">             ░  ▒▓███████████████▒ ▒             </tspan>
-<tspan x="15" y="302">              ░ ▓███████▒▒▒██████▓░              </tspan>
-<tspan x="15" y="318">                ░████▒▒▓████████░▒               </tspan>
-<tspan x="15" y="334">                ░░████▓░▒▓▓▓███░▒                </tspan>
-<tspan x="15" y="350">               ░▒░ ▒▓██████▓█▓▒                  </tspan>
-<tspan x="15" y="366">               ░▒▓▒░ ░░▒▒▒▒▓█                    </tspan>
-<tspan x="15" y="382">          ░░░░ ░▒▓▓▓▒░ ░▒▒▒█▒░                   </tspan>
-<tspan x="15" y="398">    ░░▒▒▒    ░░░░▓███▓▒▒▒▒▓▓ ░░                  </tspan>
-<tspan x="15" y="414"> ▒▒█░░   ░    ░▒░▓██████▓▒▒ ░▓░█▒                </tspan>
-<tspan x="15" y="430">  ▒▒▒ ░        ▒▒█▓▓▓▓█▓▒░░░░▒░████░             </tspan>
-<tspan x="15" y="446"> ░░░       ▒▓▒ ░███████▓░▒░  ░░░█▒ ░░▒░          </tspan>
-<tspan x="15" y="462">░░░░ ░ ░   ░▓▒░░▒███████▓▒▒░░░█▓▒   ░ ░░█▒░      </tspan>
-<tspan x="15" y="478">░░        ░░▓▒ ▒░▓████▓░░   ▒██▒░      ░▓███░    </tspan>
-<tspan x="15" y="494">░░░       ▒░▒▒ ▒▓▓██▒▒▒░   ░▒█▓█░░░░   ▒▒▒░░ ░   </tspan>
-<tspan x="15" y="510">▒░░      ░███░░▒██▒▒▒▒    ░▓██▒░      ░▒█▓▒░░░░  </tspan>
-<tspan x="15" y="526">          ░█▓░░░▓▒█▒░ ░ ░░▒▒█▓▓░░       ░░░░▓▒░░ </tspan>
-<tspan x="15" y="542">           ▒▒░ ░▒░░░      ▒▓█▓█░▒░░░  ▓▓█▒░░▒░   </tspan>
-<tspan x="15" y="558">         ░░▒░░ ░░▒░░ ░   ░▒▓▒░  ░     ░▒░░   ░░  </tspan>
-<tspan x="15" y="574">         ░░░   ░▒░▒      ░▒▓▒░░        ▒░  ░░░   </tspan>
-<tspan x="15" y="590">          ░░░   ░ ░      ▒▒▒░▒   ░     ░░    ▒▒  </tspan>
-<tspan x="15" y="606">░       ░ ░░░ ░░░       ░░▒░░    ░     ░    ░██░ </tspan>
-<tspan x="15" y="622">        ░░▓▒▓ ▒██░      ▒▒▒░░               ░    </tspan>
-<tspan x="15" y="638">          ░ ░ ░░▒       ▒▓█▒▒        ░░          </tspan>
-<tspan x="15" y="654">                         ░░░          ░          </tspan>
-<tspan x="15" y="670">                                                 </tspan>
-<tspan x="15" y="686">                                                 </tspan>
-<tspan x="15" y="702">                                                 </tspan>
-<tspan x="15" y="718">       ░      ░░                                 </tspan>
-<tspan x="15" y="734">        ░░░ ░░▓▒                                 </tspan>
-<tspan x="15" y="750">                         ░░                      </tspan>
-<tspan x="15" y="766">                                                 </tspan>
+<rect x="0.5" y="0.5" width="1179" height="629" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" rx="14"/>
+<g clip-path="url(#card-clip)">
+<rect width="1180" height="40" fill="#eaeef2"/>
+<line x1="0" y1="40" x2="1180" y2="40" stroke="#d0d7de" stroke-width="1"/>
+<circle cx="24" cy="20" r="5.5" fill="#ff5f56"/>
+<circle cx="44" cy="20" r="5.5" fill="#ffbd2e"/>
+<circle cx="64" cy="20" r="5.5" fill="#27c93f"/>
+<text x="590" y="25" text-anchor="middle" font-size="13px" fill="#57606a">szymon@olkowski: ~</text>
+<text x="30" y="102" class="ascii">
+<tspan x="30" y="102">                       ░░░░░                     </tspan>
+<tspan x="30" y="118">                     ░░░▒░  ░░░▒░                </tspan>
+<tspan x="30" y="134">                 ░░░░░ ░░   ░░ ▒░░▒░             </tspan>
+<tspan x="30" y="150">                ░░░░░░▒▒ ░░░░░░░░░░░▒░           </tspan>
+<tspan x="30" y="166">                  ░░░░▓░▒█░░░   ░░▒▓░▒░          </tspan>
+<tspan x="30" y="182">              ░    ░ ░▓█▒▒█▓▒▒▒░░░░████░         </tspan>
+<tspan x="30" y="198">             ░  ░  ░░░▒▒▒▓▓██████▒▓▓█▓▓░         </tspan>
+<tspan x="30" y="214">               ░  ░░░▒▒▒█████████▓█▒█▒▒░         </tspan>
+<tspan x="30" y="230">             ░▓▒ ░▓▓▒░░▒░░▓█▓▒▒██▒▒▒█▒▓          </tspan>
+<tspan x="30" y="246">             ░▓ ▓▓▓███▓░▒▓█▒░▓▒░▒▒░▒▓▒░          </tspan>
+<tspan x="30" y="262">             ░░█▒▓██████████▒▒▒▓▓█▓▒░▒           </tspan>
+<tspan x="30" y="278">             ░  ▒▓███████████████▒ ▒             </tspan>
+<tspan x="30" y="294">              ░ ▓███████▒▒▒██████▓░              </tspan>
+<tspan x="30" y="310">                ░████▒▒▓████████░▒               </tspan>
+<tspan x="30" y="326">                ░░████▓░▒▓▓▓███░▒                </tspan>
+<tspan x="30" y="342">               ░▒░ ▒▓██████▓█▓▒                  </tspan>
+<tspan x="30" y="358">               ░▒▓▒░ ░░▒▒▒▒▓█                    </tspan>
+<tspan x="30" y="374">          ░░░░ ░▒▓▓▓▒░ ░▒▒▒█▒░                   </tspan>
+<tspan x="30" y="390">    ░░▒▒▒    ░░░░▓███▓▒▒▒▒▓▓ ░░                  </tspan>
+<tspan x="30" y="406"> ▒▒█░░   ░    ░▒░▓██████▓▒▒ ░▓░█▒                </tspan>
+<tspan x="30" y="422">  ▒▒▒ ░        ▒▒█▓▓▓▓█▓▒░░░░▒░████░             </tspan>
+<tspan x="30" y="438"> ░░░       ▒▓▒ ░███████▓░▒░  ░░░█▒ ░░▒░          </tspan>
+<tspan x="30" y="454">░░░░ ░ ░   ░▓▒░░▒███████▓▒▒░░░█▓▒   ░ ░░█▒░      </tspan>
+<tspan x="30" y="470">░░        ░░▓▒ ▒░▓████▓░░   ▒██▒░      ░▓███░    </tspan>
+<tspan x="30" y="486">░░░       ▒░▒▒ ▒▓▓██▒▒▒░   ░▒█▓█░░░░   ▒▒▒░░ ░   </tspan>
+<tspan x="30" y="502">▒░░      ░███░░▒██▒▒▒▒    ░▓██▒░      ░▒█▓▒░░░░  </tspan>
+<tspan x="30" y="518">          ░█▓░░░▓▒█▒░ ░ ░░▒▒█▓▓░░       ░░░░▓▒░░ </tspan>
+<tspan x="30" y="534">           ▒▒░ ░▒░░░      ▒▓█▓█░▒░░░  ▓▓█▒░░▒░   </tspan>
+<tspan x="30" y="550">         ░░▒░░ ░░▒░░ ░   ░▒▓▒░  ░     ░▒░░   ░░  </tspan>
+<tspan x="30" y="566">         ░░░   ░▒░▒      ░▒▓▒░░        ▒░  ░░░   </tspan>
+<tspan x="30" y="582">          ░░░   ░ ░      ▒▒▒░▒   ░     ░░    ▒▒  </tspan>
+<tspan x="30" y="598">░       ░ ░░░ ░░░       ░░▒░░    ░     ░    ░██░ </tspan>
+<tspan x="30" y="614">        ░░▓▒▓ ▒██░      ▒▒▒░░               ░    </tspan>
+<tspan x="30" y="630">          ░ ░ ░░▒       ▒▓█▒▒        ░░          </tspan>
 </text>
-<text x="580" y="90" fill="#24292f">
-<tspan x="580" y="90">szymon@olkowski</tspan> -————————————————————————————————————————-—-
-<tspan x="580" y="110" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ......................... </tspan><tspan class="value">Windows 11, Linux 22.04 LTS</tspan>
-<tspan x="580" y="130" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ....................... </tspan><tspan class="value" id="age_data">22 years, 1 month, 6 days</tspan>
-<tspan x="580" y="150" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">JetBrains IDE, VSCode, Visual Studio 2026</tspan>
-<tspan x="580" y="170" class="cc">. </tspan><tspan class="key">Technologies</tspan>:<tspan class="cc"> ................................. </tspan><tspan class="value">Git, ROS2</tspan>
-<tspan x="580" y="190" class="cc">. </tspan>
-<tspan x="580" y="210" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> ... </tspan><tspan class="value">Python, C/C++, SQL, JavaScript</tspan>
-<tspan x="580" y="230" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Markup</tspan>:<tspan class="cc"> ................. </tspan><tspan class="value">HTML, CSS, XML, LaTeX</tspan>
-<tspan x="580" y="250" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Spoken</tspan>:<tspan class="cc"> ......... </tspan><tspan class="value">Polish (Native), English (B2)</tspan>
-<tspan x="580" y="270" class="cc">. </tspan>
-<tspan x="580" y="290" class="cc">. </tspan><tspan class="key">Education</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">Gdańsk University of Tech</tspan>
-
-<tspan x="580" y="370">- Contact</tspan> -——————————————————————————————————————————————-—-
-<tspan x="580" y="390" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">szymon.olkowski.up@gmail.com</tspan>
-
-<tspan x="580" y="410" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ................................ </tspan><tspan class="value">szymonolkowski</tspan>
-<tspan x="580" y="430" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">szymonolkowski</tspan>
-<tspan x="580" y="490">- GitHub Stats</tspan> -—————————————————————————————————————————-—-
-<tspan x="580" y="510" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> .... </tspan><tspan class="value" id="repo_data">28</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">28</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ............. </tspan><tspan class="value" id="star_data">0</tspan>
-<tspan x="580" y="530" class="cc">. </tspan><tspan class="key">Commmits</tspan>:<tspan class="cc" id="commit_data_dots"> ................... </tspan><tspan class="value" id="commit_data">295</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ......... </tspan><tspan class="value" id="follower_data">1</tspan>
-<tspan x="580" y="550" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc" id="loc_data_dots">. </tspan><tspan class="value" id="loc_data">252,265</tspan> ( <tspan class="addColor" id="loc_add">264,042</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> </tspan><tspan class="delColor" id="loc_del">11,777</tspan><tspan class="delColor">--</tspan> )
+</g>
+<text x="555" y="86" fill="#24292f">
+<tspan x="555" y="86" class="prompt">szymon</tspan><tspan class="cc">@</tspan><tspan class="prompt">olkowski</tspan><tspan class="cc"> ────────────────────────────────────────────</tspan>
+<tspan x="555" y="112" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">Windows 11, Linux 22.04 LTS</tspan>
+<tspan x="555" y="134" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ........................ </tspan><tspan class="value" id="age_data">22 years, 1 month, 6 days</tspan>
+<tspan x="555" y="156" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">JetBrains IDE, VSCode, Visual Studio 2026</tspan>
+<tspan x="555" y="178" class="cc">. </tspan><tspan class="key">Technologies</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">Git, ROS2</tspan>
+<tspan x="555" y="212" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">Python, C/C++, SQL, JavaScript</tspan>
+<tspan x="555" y="234" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Markup</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">HTML, CSS, XML, LaTeX</tspan>
+<tspan x="555" y="256" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Spoken</tspan>:<tspan class="cc"> .......... </tspan><tspan class="value">Polish (Native), English (B2)</tspan>
+<tspan x="555" y="290" class="cc">. </tspan><tspan class="key">Education</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">Gdańsk University of Technology</tspan>
+<tspan x="555" y="348" class="header">Contact</tspan><tspan class="cc"> ────────────────────────────────────────────────────</tspan>
+<tspan x="555" y="374" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">szymon.olkowski.up@gmail.com</tspan>
+<tspan x="555" y="396" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ................................. </tspan><tspan class="value">szymonolkowski</tspan>
+<tspan x="555" y="418" class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">szymonolkowski</tspan>
+<tspan x="555" y="474" class="header">GitHub Stats</tspan><tspan class="cc"> ───────────────────────────────────────────────</tspan>
+<tspan x="555" y="500" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> ...... </tspan><tspan class="value" id="repo_data">28</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">28</tspan>} <tspan class="cc">|</tspan> <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ............ </tspan><tspan class="value" id="star_data">0</tspan>
+<tspan x="555" y="522" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> ..................... </tspan><tspan class="value" id="commit_data">295</tspan> <tspan class="cc">|</tspan> <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">1</tspan>
+<tspan x="555" y="544" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc" id="loc_data_dots"> ............. </tspan><tspan class="value" id="loc_data">252,265</tspan> (<tspan class="addColor" id="loc_add">264,042</tspan><tspan class="addColor">++</tspan>, <tspan class="delColor" id="loc_del">11,777</tspan><tspan class="delColor">--</tspan>)
 </text>
+<g>
+<rect x="555" y="574" width="28" height="14" rx="3" fill="#24292f"/>
+<rect x="591" y="574" width="28" height="14" rx="3" fill="#cf222e"/>
+<rect x="627" y="574" width="28" height="14" rx="3" fill="#1a7f37"/>
+<rect x="663" y="574" width="28" height="14" rx="3" fill="#9a6700"/>
+<rect x="699" y="574" width="28" height="14" rx="3" fill="#0969da"/>
+<rect x="735" y="574" width="28" height="14" rx="3" fill="#8250df"/>
+<rect x="771" y="574" width="28" height="14" rx="3" fill="#1b7c83"/>
+<rect x="807" y="574" width="28" height="14" rx="3" fill="#8c959f"/>
+</g>
 </svg>

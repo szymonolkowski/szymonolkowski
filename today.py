@@ -46,8 +46,24 @@ def simple_request(func_name, query, variables):
     """
     request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables':variables}, headers=HEADERS)
     if request.status_code == 200:
+        payload = request.json()
+        if payload.get('errors'):
+            print(f"Warning: {func_name} returned GraphQL errors: {payload['errors']}")
+        if payload.get('data') is None:
+            raise Exception(func_name, ' returned no data:', payload, QUERY_COUNT)
         return request
     raise Exception(func_name, ' has failed with a', request.status_code, request.text, QUERY_COUNT)
+
+
+def valid_repo_edges(edges):
+    """
+    Filters out null repository edges returned by GitHub GraphQL API
+    (e.g. repos without token access, SAML SSO restrictions, or deleted repos).
+    """
+    return [
+        edge for edge in (edges or [])
+        if edge and edge.get('node') and edge['node'].get('nameWithOwner')
+    ]
 
 
 def graph_commits(start_date, end_date):
@@ -146,8 +162,12 @@ def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, delet
     variables = {'repo_name': repo_name, 'owner': owner, 'cursor': cursor}
     request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables':variables}, headers=HEADERS) # I cannot use simple_request(), because I want to save the file before raising Exception
     if request.status_code == 200:
-        if request.json()['data']['repository']['defaultBranchRef'] != None: # Only count commits if repo isn't empty
-            return loc_counter_one_repo(owner, repo_name, data, cache_comment, request.json()['data']['repository']['defaultBranchRef']['target']['history'], addition_total, deletion_total, my_commits)
+        payload = request.json()
+        repo_data = (payload.get('data') or {}).get('repository')
+        default_branch = repo_data.get('defaultBranchRef') if repo_data else None
+        target = default_branch.get('target') if default_branch else None
+        if target and 'history' in target: # Only count commits if repo isn't empty
+            return loc_counter_one_repo(owner, repo_name, data, cache_comment, target['history'], addition_total, deletion_total, my_commits)
         else: return 0
     force_close_file(data, cache_comment) # saves what is currently in the file before this program crashes
     if request.status_code == 403:
@@ -160,24 +180,29 @@ def loc_counter_one_repo(owner, repo_name, data, cache_comment, history, additio
     Recursively call recursive_loc (since GraphQL can only search 100 commits at a time) 
     only adds the LOC value of commits authored by me
     """
-    for node in history['edges']:
-        if node['node']['author']['user'] == OWNER_ID:
+    for node in (history.get('edges') or []):
+        if not node or not node.get('node'):
+            continue
+        author = node['node'].get('author') or {}
+        if author.get('user') == OWNER_ID:
             my_commits += 1
             addition_total += node['node']['additions']
             deletion_total += node['node']['deletions']
 
-    if history['edges'] == [] or not history['pageInfo']['hasNextPage']:
+    if not history.get('edges') or not history['pageInfo']['hasNextPage']:
         return addition_total, deletion_total, my_commits
     else: return recursive_loc(owner, repo_name, data, cache_comment, addition_total, deletion_total, my_commits, history['pageInfo']['endCursor'])
 
 
-def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None, edges=[]):
+def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None, edges=None):
     """
     Uses GitHub's GraphQL v4 API to query all the repositories I have access to (with respect to owner_affiliation)
     Queries 60 repos at a time, because larger queries give a 502 timeout error and smaller queries send too many
     requests and also give a 502 error.
     Returns the total number of lines of code in all repositories
     """
+    if edges is None:
+        edges = []
     query_count('loc_query')
     query = '''
     query ($owner_affiliation: [RepositoryAffiliation], $login: String!, $cursor: String) {
@@ -208,11 +233,12 @@ def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None,
     }'''
     variables = {'owner_affiliation': owner_affiliation, 'login': USER_NAME, 'cursor': cursor}
     request = simple_request(loc_query.__name__, query, variables)
-    if request.json()['data']['user']['repositories']['pageInfo']['hasNextPage']:   # If repository data has another page
-        edges += request.json()['data']['user']['repositories']['edges']            # Add on to the LoC count
-        return loc_query(owner_affiliation, comment_size, force_cache, request.json()['data']['user']['repositories']['pageInfo']['endCursor'], edges)
+    repos_data = request.json()['data']['user']['repositories']
+    edges = edges + valid_repo_edges(repos_data.get('edges'))
+    if repos_data['pageInfo']['hasNextPage']:   # If repository data has another page
+        return loc_query(owner_affiliation, comment_size, force_cache, repos_data['pageInfo']['endCursor'], edges)
     else:
-        return cache_builder(edges + request.json()['data']['user']['repositories']['edges'], comment_size, force_cache)
+        return cache_builder(edges, comment_size, force_cache)
 
 
 def cache_builder(edges, comment_size, force_cache, loc_add=0, loc_del=0):
@@ -220,6 +246,7 @@ def cache_builder(edges, comment_size, force_cache, loc_add=0, loc_del=0):
     Checks each repository in edges to see if it has been updated since the last time it was cached
     If it has, run recursive_loc on that repository to update the LOC count
     """
+    edges = valid_repo_edges(edges)
     cached = True # Assume all repositories are cached
     filename = 'cache/'+hashlib.sha256(USER_NAME.encode('utf-8')).hexdigest()+'.txt' # Create a unique filename for each user
     try:
@@ -253,7 +280,7 @@ def cache_builder(edges, comment_size, force_cache, loc_add=0, loc_del=0):
                         owner, repo_name = edge['node']['nameWithOwner'].split('/')
                         loc = recursive_loc(owner, repo_name, data, cache_comment)
                         data[index] = current_repo_hash + ' ' + str(current_commits) + ' ' + str(loc[2]) + ' ' + str(loc[0]) + ' ' + str(loc[1]) + '\n'
-                except TypeError: 
+                except (TypeError, KeyError): 
                     data[index] = current_repo_hash + ' 0 0 0 0\n'
                 
                 break
@@ -278,7 +305,7 @@ def flush_cache(edges, filename, comment_size):
             data = f.readlines()[:comment_size] # only save the comment
     with open(filename, 'w') as f:
         f.writelines(data)
-        for node in edges:
+        for node in valid_repo_edges(edges):
             f.write(hashlib.sha256(node['node']['nameWithOwner'].encode('utf-8')).hexdigest() + ' 0 0 0 0\n')
 
 
@@ -338,15 +365,21 @@ def svg_overwrite(filename, age_data, commit_data, star_data, repo_data, contrib
     """
     tree = etree.parse(filename)
     root = tree.getroot()
-    justify_format(root, 'age_data', age_data, 48)
-    justify_format(root, 'commit_data', commit_data, 22)
-    justify_format(root, 'star_data', star_data, 14)
-    justify_format(root, 'repo_data', repo_data, 6)
+    contrib_str = f"{contrib_data:,}" if isinstance(contrib_data, int) else str(contrib_data)
+    loc_add_str = f"{loc_data[0]:,}" if isinstance(loc_data[0], int) else str(loc_data[0])
+    loc_del_str = f"{loc_data[1]:,}" if isinstance(loc_data[1], int) else str(loc_data[1])
+    repo_length = max(0, 10 - len(contrib_str))
+    loc_length = max(0, 33 - len(loc_add_str) - len(loc_del_str))
+
+    justify_format(root, 'age_data', age_data, 49)
+    justify_format(root, 'commit_data', commit_data, 24)
+    justify_format(root, 'star_data', star_data, 13)
+    justify_format(root, 'repo_data', repo_data, repo_length)
     justify_format(root, 'contrib_data', contrib_data)
-    justify_format(root, 'follower_data', follower_data, 10)
-    justify_format(root, 'loc_data', loc_data[2], 9)
+    justify_format(root, 'follower_data', follower_data, 9)
+    justify_format(root, 'loc_data', loc_data[2], loc_length)
     justify_format(root, 'loc_add', loc_data[0])
-    justify_format(root, 'loc_del', loc_data[1], 7)
+    justify_format(root, 'loc_del', loc_data[1])
     tree.write(filename, encoding='utf-8', xml_declaration=True)
 
 
@@ -359,9 +392,8 @@ def justify_format(root, element_id, new_text, length=0):
     new_text = str(new_text)
     find_and_replace(root, element_id, new_text)
     just_len = max(0, length - len(new_text))
-    if just_len <= 2:
-        dot_map = {0: '', 1: ' ', 2: '. '}
-        dot_string = dot_map[just_len]
+    if just_len == 0:
+        dot_string = ' ' if len(new_text) > length else '  '
     else:
         dot_string = ' ' + ('.' * just_len) + ' '
     find_and_replace(root, f"{element_id}_dots", dot_string)
